@@ -1,0 +1,18 @@
+{
+  "name": "deuktam-recommend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "친구들과 제품을 실시간으로 공유하는 득템추천",
+  "scripts": {"start": "node server.js"},
+  "engines": {"node": ">=20"},
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "connect-sqlite3": "^0.9.15",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0",
+    "better-sqlite3": "^11.8.1",
+    "socket.io": "^4.8.1"
+  }
+}

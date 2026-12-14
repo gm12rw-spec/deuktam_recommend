@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f7f5"><title>득템추천</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">ㄷ</span><span>득템추천</span></a><div class="top-actions"><span class="live"><i></i> LIVE</span><button id="accountBtn" class="ghost">로그인</button></div></header>
+<main class="wrap">
+<section class="hero"><div><div class="eyebrow">YOUR FRIENDS' FINDS</div><h1>발견한 득템,<br><span>함께 나눠요.</span></h1><p>친구들이 찾은 괜찮은 제품을 공유하고<br>서로의 생각을 댓글로 나눠보세요.</p><button class="primary" id="heroAdd">＋ 제품 공유하기</button></div><div class="hero-art"><div class="orbit orbit1"></div><div class="orbit orbit2"></div><div class="bag">✳</div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✳</span></div></section>
+<section class="toolbar"><div><h2>친구들의 발견</h2><p>새로운 제품이 올라오면 바로 표시돼요.</p></div><div class="toolbar-right"><span id="postCount" class="count">0개의 제품</span><button id="addBtn" class="primary small">＋ 등록하기</button></div></section>
+<div id="feed" class="feed"><div class="empty"><div class="loader"></div><p>제품을 불러오는 중...</p></div></div>
+<footer>득템추천 <span>· 친구들과 함께 쓰는 제품 공유 공간</span></footer>
+</main>
+<div id="authModal" class="overlay hidden"><section class="modal"><button class="close" data-close="authModal">×</button><div class="modal-icon">✳</div><div class="eyebrow">WELCOME TO DEUKTAM</div><h2 id="authTitle">로그인</h2><p class="muted">닉네임과 비밀번호로 친구들과 함께해요.</p><form id="authForm"><label>닉네임<input id="authNickname" maxlength="20" required placeholder="사용할 닉네임"></label><label>비밀번호<input id="authPassword" type="password" minlength="8" maxlength="72" required placeholder="8자 이상"></label><button class="primary full" id="authSubmit">로그인</button></form><p class="switch">계정이 없나요? <button id="toggleAuth">회원가입</button></p><p id="authError" class="error"></p></section></div>
+<div id="postModal" class="overlay hidden"><section class="modal wide"><button class="close" data-close="postModal">×</button><div class="eyebrow">SHARE YOUR FIND</div><h2>새로운 제품 공유</h2><p class="muted">친구들에게 소개하고 싶은 제품을 등록해 주세요.</p><form id="postForm" class="form-grid"><label class="span2">제품명 *<input id="productName" maxlength="100" required placeholder="예: 무선 이어폰"></label><label>가격 (원)<input id="price" type="number" min="0" placeholder="예: 59000"></label><label>제품 사진 URL<input id="imageUrl" type="url" placeholder="https://..."></label><label class="span2">제품 구매 사이트 URL *<input id="productUrl" type="url" required placeholder="https://구매사이트.com/제품"></label><label class="span2">제품 설명 및 추천 이유 *<textarea id="description" maxlength="2000" rows="4" required placeholder="어떤 점이 좋은지 친구들에게 알려주세요."></textarea></label><p id="postError" class="error span2"></p><button class="primary full span2">게시물 등록하기</button></form></section></div>
+<div id="detailModal" class="overlay hidden"><section class="modal wide detail"><button class="close" data-close="detailModal">×</button><div id="detailContent"></div></section></div>
+<div id="toast" class="toast"></div>
+<script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body></html>
